@@ -47,7 +47,7 @@ class AnalyticsService:
         cog_res = await db.execute(
             select(CognitiveAssessment)
             .where(CognitiveAssessment.patient_id == patient_id)
-            .order_by(CognitiveAssessment.assessment_date.asc())
+            .order_by(CognitiveAssessment.administered_at.asc())
         )
         cog_assessments = cog_res.scalars().all()
         cog_history = [

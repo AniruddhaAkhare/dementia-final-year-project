@@ -20,6 +20,7 @@ import PatientAppointments from '@/pages/patient/Appointments';
 import PatientReports from '@/pages/patient/Reports';
 import PatientAnalytics from '@/pages/patient/Analytics';
 import PatientProfile from '@/pages/patient/Profile';
+import PatientProviders from '@/pages/patient/Providers';
 
 // Doctor pages
 import DoctorDashboard from '@/pages/doctor/Dashboard';
@@ -98,6 +99,7 @@ export default function App() {
         <Route path="/patient/reports" element={<ProtectedRoute roles={['PATIENT']}><PatientReports /></ProtectedRoute>} />
         <Route path="/patient/analytics" element={<ProtectedRoute roles={['PATIENT']}><PatientAnalytics /></ProtectedRoute>} />
         <Route path="/patient/profile" element={<ProtectedRoute roles={['PATIENT']}><PatientProfile /></ProtectedRoute>} />
+        <Route path="/patient/providers" element={<ProtectedRoute roles={['PATIENT']}><PatientProviders /></ProtectedRoute>} />
 
         {/* Doctor routes */}
         <Route path="/doctor/dashboard" element={<ProtectedRoute roles={['DOCTOR']}><DoctorDashboard /></ProtectedRoute>} />
@@ -112,6 +114,8 @@ export default function App() {
 
         {/* Radiologist routes */}
         <Route path="/radiologist/dashboard" element={<ProtectedRoute roles={['RADIOLOGIST']}><RadiologistDashboard /></ProtectedRoute>} />
+        {/* /radiologist/studies redirects to dashboard (worklist is on dashboard) */}
+        <Route path="/radiologist/studies" element={<ProtectedRoute roles={['RADIOLOGIST']}><RadiologistDashboard /></ProtectedRoute>} />
         <Route path="/radiologist/studies/:id" element={<ProtectedRoute roles={['RADIOLOGIST']}><RadiologistStudyWorkspace /></ProtectedRoute>} />
         <Route path="/radiologist/reports" element={<ProtectedRoute roles={['RADIOLOGIST']}><RadiologistReports /></ProtectedRoute>} />
         <Route path="/radiologist/analytics" element={<ProtectedRoute roles={['RADIOLOGIST']}><RadiologistAnalytics /></ProtectedRoute>} />
@@ -120,6 +124,8 @@ export default function App() {
 
         {/* Lab routes */}
         <Route path="/lab/dashboard" element={<ProtectedRoute roles={['LAB_TECHNICIAN']}><LabDashboard /></ProtectedRoute>} />
+        {/* /lab/orders (list) redirects to dashboard where the worklist lives */}
+        <Route path="/lab/orders" element={<ProtectedRoute roles={['LAB_TECHNICIAN']}><LabDashboard /></ProtectedRoute>} />
         <Route path="/lab/orders/:id" element={<ProtectedRoute roles={['LAB_TECHNICIAN']}><LabOrderDetail /></ProtectedRoute>} />
         <Route path="/lab/upload" element={<ProtectedRoute roles={['LAB_TECHNICIAN']}><LabUpload /></ProtectedRoute>} />
         <Route path="/lab/analytics" element={<ProtectedRoute roles={['LAB_TECHNICIAN']}><LabAnalytics /></ProtectedRoute>} />

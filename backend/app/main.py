@@ -12,10 +12,14 @@ from app.api.v1 import api_v1_router
 async def lifespan(app: FastAPI):
     logger.info("Initializing Dementia AI Clinical Intelligence Platform...")
     
-    # 1. Initialize Database Tables
+    # 1. Initialize Database Tables & Seed Providers
     try:
         await init_db()
         logger.info("Database connection & tables initialized successfully.")
+        from app.db.session import AsyncSessionLocal
+        from app.db.seeds.hospitals_seed import seed_hospitals_if_empty
+        async with AsyncSessionLocal() as session:
+            await seed_hospitals_if_empty(session)
     except Exception as e:
         logger.error(f"Failed to initialize database: {e}")
 

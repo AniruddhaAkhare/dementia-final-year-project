@@ -27,7 +27,7 @@ class GeminiProvider(LLMProvider):
 
     def __init__(self):
         self.api_key = settings.GEMINI_API_KEY or os.getenv("GEMINI_API_KEY", "")
-        self.model_name = "gemini-1.5-flash"
+        self.model_name = "gemini-3.6-flash"
         self.client = None
 
         # Initialize Gemini only when the SDK and API key are available.

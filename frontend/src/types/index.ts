@@ -242,12 +242,19 @@ export interface Provider {
   name: string;
   type: 'hospital' | 'clinic' | 'diagnostic_center';
   specialty?: string;
+  specialties?: string[];
   address: string;
+  city?: string;
+  state?: string;
   phone?: string;
+  website?: string;
+  opening_hours?: string;
   latitude: number;
   longitude: number;
   distance_km?: number;
   rating?: number;
+  source?: string;
+  osm_id?: string;
 }
 
 // ─── Notifications ────────────────────────────────────────────────────────

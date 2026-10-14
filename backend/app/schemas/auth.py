@@ -41,6 +41,13 @@ class UserRegisterRequest(BaseModel):
     certification: Optional[str] = None
     hospital_affiliation_id: Optional[str] = None
 
+    # Patient-specific fields
+    date_of_birth: Optional[str] = None
+    gender: Optional[str] = None
+    blood_type: Optional[str] = None
+    emergency_contact_name: Optional[str] = None
+    emergency_contact_phone: Optional[str] = None
+
 
 class UserLoginRequest(BaseModel):
     email: EmailStr

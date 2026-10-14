@@ -36,7 +36,16 @@ class AuthService:
 
         # Create role profile
         if role == "PATIENT":
-            prof = PatientProfile(id=str(uuid.uuid4()), user_id=user.id, full_name=req.full_name)
+            prof = PatientProfile(
+                id=str(uuid.uuid4()),
+                user_id=user.id,
+                full_name=req.full_name,
+                date_of_birth=req.date_of_birth,
+                sex=req.gender,
+                blood_group=req.blood_type,
+                emergency_contact_name=req.emergency_contact_name,
+                emergency_contact_phone=req.emergency_contact_phone
+            )
             db.add(prof)
         elif role == "DOCTOR":
             prof = DoctorProfile(

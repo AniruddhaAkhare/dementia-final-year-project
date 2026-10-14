@@ -26,6 +26,8 @@ class SecurityAndLoggingMiddleware(BaseHTTPMiddleware):
                 return JSONResponse(
                     status_code=exc.status_code,
                     content={
+                        # "detail" key is what the frontend expects (standard FastAPI convention)
+                        "detail": exc.message,
                         "error": {
                             "code": exc.code,
                             "message": exc.message,
@@ -39,6 +41,7 @@ class SecurityAndLoggingMiddleware(BaseHTTPMiddleware):
             return JSONResponse(
                 status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
                 content={
+                    "detail": "An unexpected internal server error occurred.",
                     "error": {
                         "code": "INTERNAL_ERROR",
                         "message": "An unexpected internal server error occurred.",
